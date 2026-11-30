@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TwoNMG.star_social_optimum",
+    "TwoNMG.connected_or_empty_of_isPureNE",
+    "TwoNMG.zero_indegree_dist_le_two",
+    "TwoNMG.polarity_graph_poa_lower_bound",
+    "TwoNMG.polarity_graph_strict_ne",
+    "TwoNMG.exists_large_poa_ne_for_all_alpha",
+    "TwoNMG.diam2_poa_upper_bound",
+    "TwoNMG.tree_conjecture_upper_bound",
+    "TwoNMG.tree_conjecture_lower_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
