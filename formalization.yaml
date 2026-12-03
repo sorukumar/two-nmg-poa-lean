@@ -5,29 +5,38 @@ project:
   name: "Sharp Price of Anarchy and Tree-Conjecture Thresholds for the 2-Neighborhood Maximization Game"
   description: >-
     Machine-checked Lean 4 formalization establishing sharp Price of Anarchy
-    (PoA) bounds and resolving the Tree-Conjecture threshold for the
-    2-Neighborhood Maximization Game (2-NMG) introduced by De La Haye, Lenzner,
-    Schmand, and Schröder (CIAC 2025, arXiv:2502.06561). The formalization
-    proves nine theorems: (1) exact social optimality of the star graph
-    (cost α(n - 1)) for all 0 < α <= n; (2) the connected-or-empty dichotomy
-    for all Pure Nash Equilibria (NE); (3) a structural zero-indegree
-    diameter-2 obstruction showing that no two agents with in-degree 0 can be
-    at distance > 2 in a connected Pure NE (strictly strengthening Lemma 10 of
-    CIAC 2025); (4)-(6) an exponential improvement on the connected Nash
-    equilibrium PoA lower bound from Ω(log(n/α)) (CIAC 2025 Theorems 3 and 17)
-    to Ω(√n) via balanced orientations of Erdős–Rényi polarity graphs over
-    PG(2, K) for every finite field |K| = q >= 5 and 0 < α <= q - 1, yielding
-    connected diameter-2 Pure NEs with social cost >= ((q + 1) / 2) * α(n - 1),
-    strict Pure NEs (unique best response for every agent, zero tie-breaking)
-    for q >= 7 and 0 < α < q - 1, and arbitrarily large √(n - 1) / 2 PoA for
-    every fixed α > 0; (7) a nearly matching O(√(n log n)) edge and PoA upper
-    bound for all diameter-2 Pure NEs via minimum-degree neighborhood
-    domination and finite greedy dominating sets; and (8)-(9) resolution of the
-    Section 5 Tree Conjecture analogue of CIAC 2025, proving that α_max(n) =
-    Θ(n): for every n >= 3 and α > (n - 1) / 2 every Pure NE is a star or the
-    empty graph (sharp at n = 5 via C_5), while for every r >= 3 an explicit
-    3-hub bipartite-pair network on n = 3r + 3 agents is a connected non-star
-    Pure NE at α = r = (n - 3) / 3.
+    (PoA) bounds and Tree-Conjecture threshold bounds for the 2-Neighborhood
+    Maximization Game (2-NMG) introduced by De La Haye, Lenzner, Schmand, and
+    Schröder (CIAC 2025, arXiv:2502.06561). The formalization proves nine
+    theorems: (1) exact social optimality of the star graph (cost α(n - 1))
+    for all 0 < α <= n; (2) the connected-or-empty dichotomy for all Pure Nash
+    Equilibria (NE); (3) a structural zero-indegree diameter-2 obstruction
+    showing that no two agents with in-degree 0 can be at distance > 2 in a
+    connected Pure NE (strictly strengthening Lemma 10 of CIAC 2025); (4) an
+    existential Ω(√n) PoA lower bound for every finite field |K| = q >= 5 and
+    0 < α <= q - 1, proving the existence of a connected diameter-2 Pure NE on
+    n = q² + q + 1 agents with outdegrees <= ⌊(q + 2) / 2⌋ and social cost
+    >= ((q + 1) / 2) * α(n - 1) (constructed in the Solution via a balanced
+    orientation of the Erdős–Rényi polarity graph G_q, exponentially improving
+    CIAC 2025 Theorems 3 and 17 from Ω(log(n/α)) to Ω(√n) along
+    n = q² + q + 1); (5) an existential strict Pure NE lower bound for every
+    finite field |K| = q >= 7 and 0 < α < q - 1, proving the existence of a
+    connected diameter-2 strict Pure NE (unique best response for every agent,
+    zero tie-breaking) on n = q² + q + 1 agents with social cost
+    >= ((q + 1) / 2) * α(n - 1) (likewise constructed in the Solution via a
+    balanced orientation of G_q, though the compared statement asserts only
+    existence with the listed properties and does not assert an outdegree
+    bound or graph isomorphism); (6) arbitrarily large √(n - 1) / 2 PoA factor
+    via connected diameter-2 strict Pure NEs for every fixed α > 0; (7) a
+    nearly matching O(√(n log n)) edge and social-cost upper bound for all
+    diameter-2 Pure NEs on n >= 2 agents via minimum-degree neighborhood
+    domination and finite greedy dominating sets; and (8)-(9) linear-order
+    bounds on the Section 5 Tree Conjecture threshold of CIAC 2025: for every
+    n >= 3 and α > (n - 1) / 2 every Pure NE is a star or the empty graph
+    (α_max(n) <= (n - 1) / 2 for all n >= 3), while along the infinite
+    arithmetic progression n = 3r + 3 (r >= 3, i.e., n ≡ 0 (mod 3), n >= 12)
+    there exists a connected non-star Pure NE at α = r = (n - 3) / 3
+    (establishing α_max(n) = Θ(n) along n ≡ 0 (mod 3)).
   authors:
     - name: "Saurabh Kumar"
       github: "sorukumar"
@@ -46,12 +55,16 @@ sources:
     type: "original-proof"
     relationship: "other"
     note: >-
-      First presentation and complete machine-checked proof of the Ω(√n)
-      connected Pure NE PoA lower bound via balanced Erdős–Rényi polarity
-      graphs (with strict NE uniqueness for q >= 7, 0 < α < q - 1), the
-      matching O(√(n log n)) diameter-2 Pure NE upper bound, the zero-indegree
-      diameter-2 structural theorem, and the Θ(n) Tree-Conjecture threshold
-      bounds ((n - 3) / 3 <= α_max(n) <= (n - 1) / 2) for 2-NMG.
+      First presentation and complete machine-checked proof of the existential
+      Ω(√n) connected Pure NE and strict Pure NE PoA lower bounds on
+      n = q² + q + 1 agents (constructed in the Solution via balanced
+      orientations of Erdős–Rényi polarity graphs G_q), the arbitrarily large
+      √(n - 1) / 2 PoA lower bound for every fixed α > 0, the matching
+      O(√(n log n)) diameter-2 Pure NE upper bound, the zero-indegree
+      diameter-2 structural theorem, the universal Tree-Conjecture upper bound
+      α_max(n) <= (n - 1) / 2 for all n >= 3, and the linear lower bound
+      α_max(n) >= (n - 3) / 3 along the infinite subsequence n = 3r + 3
+      (r >= 3).
     author_endorsement: "participated"
   - title: "Network Creation Games with 2-Neighborhood Maximization"
     authors:
@@ -101,12 +114,16 @@ classification:
 
 status:
   scope: >-
-    Complete, sorry-free formalization of all nine theorems in Lean 4.35.0 +
-    Mathlib. Theorems 1, 2, 3, 7, and 8 hold for arbitrary finite vertex types
-    V; Theorems 4 and 5 hold for arbitrary finite fields K of cardinality
-    q >= 5 (resp. q >= 7); Theorem 6 holds for every positive real α > 0 and
-    arbitrary threshold M; and Theorem 9 holds for all integers r >= 3. The
-    tight upper bound for general diameter-3 Pure NEs with α > 1 remains open.
+    Complete, sorry-free formalization of all nine compared theorems in Lean
+    4.35.0 + Mathlib. Theorems 1, 2, 3, 7, and 8 hold for arbitrary finite
+    vertex types V; Theorems 4 and 5 are existential statements over
+    Fin (q² + q + 1) for arbitrary finite fields K of cardinality q >= 5
+    (resp. q >= 7); Theorem 6 holds for every positive real α > 0 and
+    arbitrary threshold M; and Theorem 9 establishes the linear lower bound
+    α = r = (n - 3) / 3 along the infinite subsequence n = 3r + 3 (r >= 3).
+    Lower bounds on α_max(n) for n not divisible by 3, exact sharpness of
+    (n - 1) / 2 at n = 5, and tight PoA upper bounds for general diameter-3
+    Pure NEs with α > 1 are not formalized here.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -179,22 +196,24 @@ automation:
         Human-directed problem selection, literature audit, exact OR-Tools
         CP-SAT best-response verification on Erdős–Rényi polarity graphs
         (q = 5, 7) and 3-hub constructions (r = 3, 4, 5) plus exhaustive
-        non-star graph atlas verification (n = 4..7), mathematical proof
-        discovery, and modular Lean 4.35.0 + Mathlib formalization executed on
-        a 12-core Ubuntu server.
+        non-star graph atlas checks (n = 4..7), mathematical proof discovery,
+        and modular Lean 4.35.0 + Mathlib formalization executed on a 12-core
+        Ubuntu server.
       cost:
         wall_time: "1 day"
         hardware: "12-core x86_64 Ubuntu server (125 GiB RAM, CPU-only)"
       prompting_notes: >-
         Iterative mathematical discovery and Lean 4 formalization guided by the
-        human author; every equilibrium construction was independently verified
+        human author; every equilibrium construction was independently checked
         for exact best responses via CP-SAT prior to Lean formalization and
-        checked end-to-end with `lake comparator --paranoid`.
+        pre-checked locally with `lake build`, `#print axioms`, and
+        `lake comparator`.
   notes: >-
-    All proof obligations were mechanically verified without sorry or
-    native_decide using Lean 4.35.0 and six independent kernel checkers via
-    `lake comparator --paranoid` (Lean default, Lean paranoid, lean4lean,
-    nanoda, con-leche, con-ron).
+    All nine compared declarations compile without `sorry` or `native_decide`
+    under Lean 4.35.0 with axioms strictly `[propext, Classical.choice,
+    Quot.sound]`, and passed a separate local pre-submission check with
+    `lake comparator` (distinct from Palomar's recorded mechanical
+    verification).
 
 fidelity:
   divergences: >-
@@ -211,18 +230,28 @@ fidelity:
     directly implying the corresponding PoA ratios. (4) `IsStrictPureNE`
     formalizes strict best-response uniqueness (`agentCost α s u < agentCost α
     (update s u S') u` for all `S' ≠ s u`), confirming zero reliance on
-    tie-breaking.
+    tie-breaking. (5) Theorems 4 (`polarity_graph_poa_lower_bound`) and 5
+    (`polarity_graph_strict_ne`) are stated existentially over
+    `Fin (q² + q + 1)` without asserting in the Challenge signature that the
+    induced graph is isomorphic to the Erdős–Rényi polarity graph G_q, and
+    Theorem 5 does not include the outdegree bound `2 * |s u| <= q + 2`
+    present in Theorem 4; internally, `TwoNMG/PolarityGraph.lean` constructs
+    both witnesses using balanced orientations of G_q. (6) Theorem 9
+    (`tree_conjecture_lower_bound`) proves the linear lower bound
+    `α = r = (n - 3) / 3` along the infinite subsequence `n = 3r + 3`
+    (`r >= 3`), whereas Theorem 8 proves the upper bound `α > (n - 1) / 2`
+    for all `n >= 3`; lower bounds for `n` not divisible by 3 and sharpness at
+    `n = 5` via `C_5` are not formally proved in Lean.
 
 review:
   status: "self-assessed"
   notes: >-
-    Mechanically verified with Lean 4.35.0 `lake build` (0 errors, 0 warnings),
-    `#print axioms` on all 9 declarations (strictly `[propext, Classical.choice,
-    Quot.sound]`), and `lake comparator --paranoid` passing all six kernels
-    (Lean default, Lean paranoid, lean4lean, nanoda, con-leche, con-ron).
-    Independently cross-checked with exact CP-SAT best-response verification on
-    G_5 (n=31), G_7 (n=57), 3-hub graphs (n=12,15,18), and exhaustive graph
-    atlas enumeration for n=4..7.
+    Pre-checked locally prior to submission with Lean 4.35.0 `lake build`
+    (0 errors, 0 warnings), `#print axioms` on all 9 declarations (strictly
+    `[propext, Classical.choice, Quot.sound]`), and a local `lake comparator`
+    pre-check (separate from Palomar's recorded mechanical verification).
+    Equilibrium constructions were also cross-checked locally with OR-Tools
+    CP-SAT on G_5 (n=31), G_7 (n=57), and 3-hub graphs (n=12, 15, 18).
 
 alignment:
   namespace: "TwoNMG"
@@ -239,11 +268,11 @@ alignment:
       lean: "TwoNMG.zero_indegree_dist_le_two"
       module: "Solution"
       status: "proved"
-    - source: "Theorem 4 (Exponential Ω(√n) PoA Lower Bound via Erdős–Rényi Polarity Graphs)"
+    - source: "Theorem 4 (Existential Ω(√n) PoA Lower Bound on n = q² + q + 1 Agents with Balanced Outdegrees)"
       lean: "TwoNMG.polarity_graph_poa_lower_bound"
       module: "Solution"
       status: "proved"
-    - source: "Theorem 5 (Strict Pure NE Polarity Graphs for q >= 7, 0 < α < q - 1)"
+    - source: "Theorem 5 (Existential Strict Pure NE Ω(√n) PoA Lower Bound on n = q² + q + 1 Agents)"
       lean: "TwoNMG.polarity_graph_strict_ne"
       module: "Solution"
       status: "proved"
@@ -255,11 +284,11 @@ alignment:
       lean: "TwoNMG.diam2_poa_upper_bound"
       module: "Solution"
       status: "proved"
-    - source: "Theorem 8 (Tree Conjecture Analogue Upper Bound: Star or Empty for α > (n - 1)/2)"
+    - source: "Theorem 8 (Tree Conjecture Analogue Upper Bound: Star or Empty for α > (n - 1)/2, all n >= 3)"
       lean: "TwoNMG.tree_conjecture_upper_bound"
       module: "Solution"
       status: "proved"
-    - source: "Theorem 9 (Tree Conjecture Analogue Lower Bound: Non-Star NE at α = (n - 3)/3)"
+    - source: "Theorem 9 (Tree Conjecture Analogue Lower Bound: Non-Star NE at α = (n - 3)/3 along n = 3r + 3, r >= 3)"
       lean: "TwoNMG.tree_conjecture_lower_bound"
       module: "Solution"
       status: "proved"

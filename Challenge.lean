@@ -29,19 +29,25 @@ De La Haye, Lenzner, Schmand, and Schröder (CIAC 2025, arXiv:2502.06561):
 1. `star_social_optimum` — exact social optimum $\alpha(n - 1)$ for all $0 < \alpha \le n$.
 2. `connected_or_empty_of_isPureNE` — every Pure NE induces a connected or empty graph.
 3. `zero_indegree_dist_le_two` — no two in-degree-0 agents have distance $> 2$ in a connected NE.
-4. `polarity_graph_poa_lower_bound` — balanced-oriented Erdős–Rényi polarity graphs $G_q$
-   achieve connected diameter-2 Pure NEs with $\mathrm{PoA} \ge (q+1)/2 = \Omega(\sqrt{n})$
-   for all finite fields $|K| = q \ge 5$ and $0 < \alpha \le q - 1$, exponentially improving
-   CIAC 2025 Theorems 3 and 17 from $\Omega(\log(n/\alpha))$ to $\Omega(\sqrt{n})$.
-5. `polarity_graph_strict_ne` & `exists_large_poa_ne_for_all_alpha` — strict Pure NEs
-   (unique best response for every agent, zero tie-breaking) for all $q \ge 7, 0 < \alpha < q - 1$,
-   and arbitrarily large $\Omega(\sqrt{n})$ PoA for every fixed $\alpha > 0$.
+4. `polarity_graph_poa_lower_bound` — existential lower bound: for every finite field
+   $|K| = q \ge 5$ and $0 < \alpha \le q - 1$, there exists a connected diameter-2 Pure NE
+   on $n = q^2 + q + 1$ agents with outdegrees $\le \lfloor(q+2)/2\rfloor$ and social cost
+   at least $((q+1)/2) \cdot \alpha(n-1)$ (constructed in the Solution via a balanced
+   orientation of the Erdős–Rényi polarity graph $G_q$), exponentially improving CIAC 2025
+   Theorems 3 and 17 from $\Omega(\log(n/\alpha))$ to $\Omega(\sqrt{n})$ along $n = q^2+q+1$.
+5. `polarity_graph_strict_ne` & `exists_large_poa_ne_for_all_alpha` — existential strict
+   Pure NE lower bounds (unique best response for every agent, zero tie-breaking): for every
+   finite field $|K| = q \ge 7$ and $0 < \alpha < q - 1$, there exists a connected diameter-2
+   strict Pure NE on $n = q^2 + q + 1$ agents with social cost at least $((q+1)/2) \cdot \alpha(n-1)$;
+   moreover, for every fixed $\alpha > 0$ and every $M$, there exist $n \ge 2$ and a connected
+   diameter-2 strict Pure NE with social cost factor at least $\sqrt{n-1}/2 \ge M$.
 6. `diam2_poa_upper_bound` — matching $O(\sqrt{n \log n})$ edge and PoA upper bound for all
-   diameter-2 Pure NEs.
-7. `tree_conjecture_upper_bound` & `tree_conjecture_lower_bound` — resolves the CIAC 2025
-   Section 5 Tree Conjecture threshold question: $\alpha_{\max}(n) = \Theta(n)$, with every
-   Pure NE a star or empty for $\alpha > (n - 1)/2$ ($n \ge 3$) and connected non-star Pure NEs
-   at $\alpha = (n - 3)/3$ for all $n = 3r + 3 \ge 12$.
+   diameter-2 Pure NEs on $n \ge 2$ agents.
+7. `tree_conjecture_upper_bound` & `tree_conjecture_lower_bound` — bounds for the CIAC 2025
+   Section 5 Tree Conjecture threshold: every Pure NE is a star or empty whenever
+   $\alpha > (n - 1)/2$ (for all $n \ge 3$), while along the infinite subsequence
+   $n = 3r + 3$ ($r \ge 3$, i.e. $n \equiv 0 \pmod 3$, $n \ge 12$) there exists a connected
+   non-star Pure NE at $\alpha = r = (n - 3)/3$.
 -/
 
 @[expose] public section
@@ -137,10 +143,12 @@ theorem zero_indegree_dist_le_two {V : Type*} [Fintype V] [DecidableEq V]
     v ∈ twoNeighborhood (createdGraph s) u := by
   sorry
 
-/-- **Theorem 4 (Exponential PoA Lower Bound via Erdős–Rényi Polarity Graphs).**
+/-- **Theorem 4 (Existential Exponential PoA Lower Bound for Prime-Power Sizes).**
 For every finite field `K` with `q = |K| ≥ 5` and every `0 < α ≤ q - 1`, there exists a
-connected, diameter-2 Pure NE on `n = q² + q + 1` agents with balanced outdegrees `≤ ⌊(q+2)/2⌋`
-and social cost at least `((q + 1) / 2)` times the social optimum `α(n - 1)`. -/
+connected, diameter-2 Pure NE on `n = q² + q + 1` agents with outdegrees satisfying
+`2 * |S u| ≤ q + 2` and social cost at least `((q + 1) / 2) * α * (n - 1)`.
+(The Solution constructs the witness via a balanced orientation of the Erdős–Rényi polarity
+graph `G_q`; this statement asserts existence with the listed properties.) -/
 theorem polarity_graph_poa_lower_bound
     (K : Type*) [Field K] [Fintype K] [DecidableEq K]
     (hq : 5 ≤ Fintype.card K)
@@ -154,9 +162,12 @@ theorem polarity_graph_poa_lower_bound
       (((q : ℝ) + 1) / 2) * (α * ((q ^ 2 + q : ℕ) : ℝ)) ≤ socialCost α s := by
   sorry
 
-/-- **Theorem 5 (Strict Pure NE Polarity Graphs).** For `q = |K| ≥ 7` and `0 < α < q - 1`,
-the balanced-oriented Erdős–Rényi polarity graph is a strict Pure NE (unique best response for
-every agent, completely independent of tie-breaking). -/
+/-- **Theorem 5 (Existential Strict Pure NE PoA Lower Bound).** For every finite field `K`
+with `q = |K| ≥ 7` and every `0 < α < q - 1`, there exists a connected, diameter-2 strict
+Pure NE on `n = q² + q + 1` agents (unique best response for every agent, independent of
+tie-breaking) with social cost at least `((q + 1) / 2) * α * (n - 1)`.
+(The Solution constructs the witness via a balanced orientation of `G_q`; this statement
+asserts existence with the listed properties and does not assert an outdegree bound.) -/
 theorem polarity_graph_strict_ne
     (K : Type*) [Field K] [Fintype K] [DecidableEq K]
     (hq : 7 ≤ Fintype.card K)
@@ -205,9 +216,9 @@ theorem tree_conjecture_upper_bound {V : Type*} [Fintype V] [DecidableEq V]
     IsStarGraph (createdGraph s) ∨ IsEmptyGraph (createdGraph s) := by
   sorry
 
-/-- **Theorem 9 (Tree Conjecture Analogue — Linear Lower Bound).** For every `r ≥ 3`, there
-exists a connected Pure NE on `n = 3r + 3` agents at `α = r = (n - 3) / 3` that is neither a
-star graph nor the empty graph. -/
+/-- **Theorem 9 (Tree Conjecture Analogue — Linear Lower Bound Along `n = 3r + 3`).**
+For every `r ≥ 3`, there exists a connected Pure NE on `n = 3r + 3` agents at
+`α = r = (n - 3) / 3` that is neither a star graph nor the empty graph. -/
 theorem tree_conjecture_lower_bound (r : ℕ) (hr : 3 ≤ r) :
     ∃ s : StrategyProfile (Fin (3 * r + 3)),
       IsPureNE (r : ℝ) s ∧

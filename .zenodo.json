@@ -1,6 +1,6 @@
 {
   "title": "Sharp Price of Anarchy and Tree-Conjecture Thresholds for the 2-Neighborhood Maximization Game (Lean 4 Formalization)",
-  "description": "Machine-checked Lean 4 formalization establishing an exponential improvement on the connected Pure Nash Equilibrium Price of Anarchy lower bound from Omega(log(n/alpha)) to Omega(sqrt(n)) via balanced Erdős–Rényi polarity graphs (with strict best-response uniqueness), a matching O(sqrt(n log n)) upper bound for all diameter-2 Pure NEs, a zero-indegree diameter-2 structural obstruction, and a Theta(n) resolution of the Tree-Conjecture threshold for the 2-Neighborhood Maximization Game (De La Haye et al., CIAC 2025, arXiv:2502.06561).",
+  "description": "Machine-checked Lean 4 formalization establishing existential Omega(sqrt(n)) connected Pure NE and strict Pure NE Price of Anarchy lower bounds on n = q^2 + q + 1 agents (constructed via balanced orientations of Erdős–Rényi polarity graphs), an arbitrarily large sqrt(n - 1)/2 PoA lower bound for every fixed alpha > 0, a matching O(sqrt(n log n)) upper bound for all diameter-2 Pure NEs, a zero-indegree diameter-2 structural obstruction, a universal Tree-Conjecture upper bound alpha > (n - 1)/2 for all n >= 3, and a linear lower bound alpha = (n - 3)/3 along the infinite subsequence n = 3r + 3 (r >= 3) for the 2-Neighborhood Maximization Game (De La Haye et al., CIAC 2025, arXiv:2502.06561).",
   "upload_type": "software",
   "license": "Apache-2.0",
   "creators": [
