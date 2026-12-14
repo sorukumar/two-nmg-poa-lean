@@ -3,8 +3,15 @@ message: "If you use this formalization or paper, please cite it using the metad
 title: "Sharp Price of Anarchy and Tree-Conjecture Thresholds for the 2-Neighborhood Maximization Game (Lean 4 Formalization)"
 type: software
 version: "v1.0.0"
-date-released: 2026-12-03
+date-released: 2026-12-13
+doi: 10.5281/zenodo.25176603
 identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25176603
+    description: "Version v1.0.0 (Zenodo)"
+  - type: doi
+    value: 10.5281/zenodo.25176602
+    description: "Concept DOI (all versions, Zenodo)"
   - type: url
     value: "https://data.palomar-registry.org/entries/PALOMAR-2026-12-03-000075-v1.json"
     description: "Palomar Registry verified entry PALOMAR-2026-12-03-000075-v1"

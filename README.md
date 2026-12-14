@@ -1,5 +1,7 @@
 # Sharp Price of Anarchy and Tree-Conjecture Thresholds for the 2-Neighborhood Maximization Game (Lean 4)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25176603.svg)](https://doi.org/10.5281/zenodo.25176603)
+
 A complete, sorry-free Lean 4 (`v4.35.0` + Mathlib) formalization proving sharp Price of Anarchy (PoA) bounds and Tree-Conjecture threshold bounds for the **2-Neighborhood Maximization Game (2-NMG)** introduced by De La Haye, Lenzner, Schmand, and Schröder ([CIAC 2025, arXiv:2502.06561](https://arxiv.org/abs/2502.06561)).
 
 ## Summary of Compared Theorems
@@ -52,3 +54,21 @@ All nine compared declarations compile cleanly under Lean `v4.35.0` (`lake build
 ## License
 
 Licensed under the Apache License 2.0 ([LICENSE](LICENSE)).
+## How to Cite
+
+- **Zenodo DOI (`v1.0.0`):** [`10.5281/zenodo.25176603`](https://doi.org/10.5281/zenodo.25176603) (Concept DOI for all versions: [`10.5281/zenodo.25176602`](https://doi.org/10.5281/zenodo.25176602))
+- **Palomar Registry:** [`PALOMAR-2026-12-03-000075-v1`](https://data.palomar-registry.org/entries/PALOMAR-2026-12-03-000075-v1.json)
+- **Wolfram MathWorld:** [Two-Neighborhood Maximization Game](https://mathworld.wolfram.com/Two-NeighborhoodMaximizationGame.html)
+
+```bibtex
+@software{kumar_2026_two_nmg_poa,
+  author       = {Kumar, Saurabh},
+  title        = {Sharp Price of Anarchy and Tree-Conjecture Thresholds for the 2-Neighborhood Maximization Game (Lean 4 Formalization)},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.25176603},
+  url          = {https://doi.org/10.5281/zenodo.25176603}
+}
+```
