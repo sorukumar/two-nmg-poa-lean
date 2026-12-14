@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this formalization or paper, please cite it using the metadata below."
+title: "Sharp Price of Anarchy and Tree-Conjecture Thresholds for the 2-Neighborhood Maximization Game (Lean 4 Formalization)"
+type: software
+version: "v1.0.0"
+date-released: 2026-12-03
+identifiers:
+  - type: url
+    value: "https://data.palomar-registry.org/entries/PALOMAR-2026-12-03-000075-v1.json"
+    description: "Palomar Registry verified entry PALOMAR-2026-12-03-000075-v1"
+  - type: url
+    value: "https://github.com/sorukumar/two-nmg-poa-lean/blob/863763fc390433a2f4fc822bc9c799b0c535761b/PAPER.md"
+    description: "Paper write-up at verified commit 863763fc"
+authors:
+  - family-names: Kumar
+    given-names: Saurabh
+    orcid: "https://orcid.org/0009-0004-7944-3492"
+repository-code: "https://github.com/sorukumar/two-nmg-poa-lean"
+url: "https://sorukumar.com/"
+license: Apache-2.0
+abstract: >-
+  Machine-checked Lean 4 formalization establishing existential Omega(sqrt(n)) connected Pure NE
+  and strict Pure NE Price of Anarchy lower bounds on n = q^2 + q + 1 agents (via balanced
+  orientations of Erdős–Rényi polarity graphs), an arbitrarily large sqrt(n - 1)/2 PoA lower bound
+  for every fixed alpha > 0, a matching O(sqrt(n log n)) upper bound for all diameter-2 Pure NEs,
+  a zero-indegree diameter-2 structural obstruction, a universal Tree-Conjecture upper bound
+  alpha > (n - 1)/2 for all n >= 3, and a linear lower bound alpha = (n - 3)/3 along n = 3r + 3
+  (r >= 3) for the 2-Neighborhood Maximization Game (De La Haye et al., CIAC 2025, arXiv:2502.06561).
+keywords:
+  - Network Creation Games
+  - 2-Neighborhood Maximization Game
+  - Price of Anarchy
+  - Erdős–Rényi Polarity Graph
+  - Tree Conjecture
+  - Lean 4
+  - Formal Verification
+  - Algorithmic Game Theory
+  - Mathlib
